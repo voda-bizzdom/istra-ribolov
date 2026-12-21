@@ -407,7 +407,7 @@ function renderWeather(){
   // daily list
   if(S.w){
     const D = S.w.daily, start = Math.max(0, D.time.indexOf(today()));
-    const tmin = Math.min(...D.temperature_2m_min), tmax = Math.max(...D.temperature_2m_max);
+    const tmin = Math.min(...D.temperature_2m_min.slice(start)), tmax = Math.max(...D.temperature_2m_max.slice(start));
     $('daily').innerHTML = D.time.slice(start).map((t,j) => { const i=start+j, d=new Date(t+'T12:00');
       const l=(D.temperature_2m_min[i]-tmin)/(tmax-tmin||1)*100, r=(D.temperature_2m_max[i]-tmin)/(tmax-tmin||1)*100;
       return `<div class="drow"><span>${t===today()?'Today':DAYN[d.getDay()]+' '+d.getDate()}</span>${wIcon(D.weather_code[i])}<div><div class="tbar" style="margin-left:${l}%;width:${Math.max(4,r-l)}%"></div></div><span>${Math.round(D.temperature_2m_min[i])}° / ${Math.round(D.temperature_2m_max[i])}°</span><span class="r">${Math.round(D.wind_speed_10m_max[i])} kn ${COMP[Math.round(D.wind_direction_10m_dominant[i]/22.5)%16]}<br>${fmt(D.precipitation_sum[i],1)} mm</span></div>`; }).join('');
@@ -451,7 +451,7 @@ async function initRadar(){
     radarMap = L.map('radar', {zoomControl:false, attributionControl:true}).setView([45.1, 13.9], 7);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'© Esri', maxZoom:12}).addTo(radarMap);
   }
-  radarMap.invalidateSize();
+  setTimeout(()=>{ radarMap.invalidateSize(); radarMap.setView([S.loc.la, S.loc.lo], 7); }, 60);
   if(radarDot) radarDot.setLatLng([S.loc.la, S.loc.lo]);
   else radarDot = L.circleMarker([S.loc.la, S.loc.lo], {radius:6, color:'#fff', weight:2, fillColor:'#1673c4', fillOpacity:1}).addTo(radarMap);
   if(radarLayers.length && Date.now()-radarAt < 10*60e3) return;
