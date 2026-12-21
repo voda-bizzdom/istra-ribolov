@@ -449,7 +449,7 @@ let radarMap, radarLayers = [], radarTimer, radarAt = 0, radarDot;
 async function initRadar(){
   if(!radarMap){
     radarMap = L.map('radar', {zoomControl:false, attributionControl:true}).setView([45.1, 13.9], 7);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {attribution:'© OpenStreetMap, © CARTO', maxZoom:12}).addTo(radarMap);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'© Esri', maxZoom:12}).addTo(radarMap);
   }
   radarMap.invalidateSize();
   if(radarDot) radarDot.setLatLng([S.loc.la, S.loc.lo]);
@@ -475,11 +475,12 @@ function initMap(){
   baseLayers = {
     sat: L.layerGroup([
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, attribution:'Imagery © Esri, Maxar, Earthstar'}),
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {maxZoom:19, attribution:'© OpenStreetMap, © CARTO'})]),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, attribution:'Labels © Esri'})]),
     map: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap contributors'}),
-    night: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom:19, attribution:'© OpenStreetMap, © CARTO'}),
+    night: L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:16, attribution:'© Esri'}), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:16})]),
     nautical: L.layerGroup([
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {maxZoom:19, attribution:'© OpenStreetMap, © CARTO'}),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:16, attribution:'© Esri'}),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:16}),
       L.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', {layers:'emodnet:mean_multicolour', format:'image/png', transparent:true, opacity:.55, attribution:'Bathymetry © EMODnet'})])
   };
   ovls = {
@@ -544,13 +545,13 @@ function startGps(center){
 }
 function buildTape(){
   let h = '';
-  for(let d=-360; d<=720; d+=15){ const x = d*4; const n = ((d%360)+360)%360;
+  for(let d=-360; d<=720; d+=15){ const x = d*2; const n = ((d%360)+360)%360;
     if(n%45===0) h += `<span style="left:${x}px">${COMP[n/22.5]}</span>`;
     h += `<span class="t ${n%45?'m':''}" style="left:${x}px"></span>`; }
   $('cTape').innerHTML = `<div id="cStrip">${h}</div>`;
 }
 function setHeading(hd, quiet){
-  const w = $('cTape').clientWidth; $('cStrip').style.transform = `translateX(${w/2 - hd*4}px)`;
+  const w = $('cTape').clientWidth; $('cStrip').style.transform = `translateX(${w/2 - hd*2}px)`;
   if(quiet) return; S.heading = hd;
   $('cHead').textContent = Math.round(hd)+'° '+COMP[Math.round(hd/22.5)%16];
 }
