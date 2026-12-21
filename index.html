@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Istra Ribolov</title>
+<meta name="theme-color" content="#0b4f8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ribolov">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="row">
+    <div>
+      <h1 id="title">Fish activity</h1>
+      <button id="locBtn" class="loc"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="locName">Poreč</span></button>
+    </div>
+    <div class="acts">
+      <button id="refreshBtn" class="round" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z"/></svg></button>
+      <label class="round" aria-label="Pick any date"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v3h3v-3z"/></svg><input type="date" id="datePick"></label>
+    </div>
+  </div>
+  <div id="days" class="days"></div>
+</header>
+
+<main>
+  <section id="v-map" class="view">
+    <div id="compass"><div id="cTape"></div><div class="cNeedle"></div>
+      <div class="cInfo"><div><small>Course</small><b id="cCourse">–</b></div><div><small>Speed</small><b id="cSpeed">–</b></div><div><small>Heading</small><b id="cHead">tap</b></div></div>
+    </div>
+    <div id="map"></div>
+    <div class="mapBtns">
+      <button id="layerBtn" aria-label="Layers"><svg viewBox="0 0 24 24"><path d="M12 2 1 8l11 6 11-6zm-9 10 9 5 9-5 2 1-11 6-11-6z"/></svg></button>
+      <button id="gpsBtn" aria-label="My position"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
+    </div>
+    <div id="mapHint">Tap the sea to get a forecast or save a spot</div>
+  </section>
+
+  <section id="v-fish" class="view">
+    <div class="card hero">
+      <div id="gauge"></div>
+      <h2 id="fishLabel">–</h2>
+      <div id="fishChart" class="chart tall"></div>
+      <div class="periods">
+        <div><small>Major periods</small><div id="major"></div></div>
+        <div><small>Minor periods</small><div id="minor"></div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Why this score</h3><div id="fishWhy" class="why"></div>
+      <p class="note">Estimate from solunar theory (moon overhead and underfoot, moonrise and moonset), dawn and dusk, tide movement, moon phase, pressure trend, wind and waves. It is a guide, not a promise.</p></div>
+  </section>
+
+  <section id="v-tide" class="view">
+    <div class="card">
+      <div id="tideChart" class="chart tall"></div>
+      <div class="stats3">
+        <div><small id="nextTideLbl">Next tide</small><b id="nextTide">–</b></div>
+        <div><small>Current level</small><b class="big" id="tideNow">–</b><span id="tideDir"></span></div>
+        <div><small>Rate</small><b id="tideRate">–</b></div>
+      </div>
+      <div class="tideList"><div><small>Low</small><div id="lows"></div></div><div><small>High</small><div id="highs"></div></div></div>
+    </div>
+    <p class="note pad">Sea level from the Copernicus ocean model through Open-Meteo, relative to mean sea level and including wind and pressure effects. Good for fishing, not for navigation.</p>
+  </section>
+
+  <section id="v-wave" class="view">
+    <div class="card">
+      <h3>Sea now</h3>
+      <div class="stats2">
+        <div><small>Sea temperature</small><b class="big" id="sst">–</b></div>
+        <div><small>Current</small><b class="big" id="cur">–</b><span id="curDir"></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg" id="waveSeg"><button data-k="wave" class="on">All waves</button><button data-k="swell_wave">Swell</button><button data-k="wind_wave">Wind waves</button></div>
+      <div class="stats2 wv">
+        <div><small id="wvLbl">Height</small><b class="big" id="wvH">–</b></div>
+        <div><small>Period</small><b id="wvP">–</b><small>Direction (from)</small><b id="wvD">–</b></div>
+      </div>
+      <div id="waveChart" class="chart"></div>
+    </div>
+  </section>
+
+  <section id="v-weather" class="view">
+    <div class="card">
+      <div class="wnow">
+        <div class="wbig"><b id="wTemp">–</b><div id="wIcon"></div><div id="wHiLo"></div></div>
+        <div class="wgrid">
+          <div><small>Precipitation</small><b id="wPrec">–</b></div>
+          <div><small>Pressure</small><b id="wPres">–</b></div>
+          <div><small>Humidity</small><b id="wHum">–</b></div>
+          <div><small>Wind</small><b id="wWind">–</b></div>
+          <div><small>Gusts</small><b id="wGust">–</b></div>
+          <div><small>UV index</small><b id="wUv">–</b></div>
+        </div>
+      </div>
+      <div class="seg" id="wSeg"><button data-k="temp" class="on">Temp</button><button data-k="rain">Rain</button><button data-k="wind">Wind</button><button data-k="pres">Pressure</button></div>
+      <div id="wChart" class="chart"></div>
+    </div>
+    <div class="card"><h3>Rain radar <small id="radarTime"></small></h3><div id="radar"></div></div>
+    <div class="card"><h3>Next days</h3><div id="daily"></div></div>
+  </section>
+
+  <section id="v-sun" class="view">
+    <div class="card">
+      <h3>Moon</h3>
+      <div class="moonTop"><div id="moonPic"></div><div><b id="moonName">–</b><div class="stats3 s">
+        <div><small>Illumination</small><b id="moonIll">–</b></div>
+        <div><small>Age</small><b id="moonAge">–</b></div>
+        <div><small>Distance</small><b id="moonDist">–</b></div></div></div></div>
+      <div id="moonChart" class="chart short"></div>
+      <div class="stats2"><div><small>Moonrise</small><b id="moonRise">–</b></div><div><small>Moonset</small><b id="moonSet">–</b></div></div>
+    </div>
+    <div class="card">
+      <h3>Sun</h3>
+      <div class="sunGrid">
+        <div><small>First light</small><b id="sDawn">–</b></div>
+        <div><small>Sunrise</small><b id="sRise">–</b></div>
+        <div><small>Noon</small><b id="sNoon">–</b></div>
+        <div><small>Sunset</small><b id="sSet">–</b></div>
+        <div><small>Last light</small><b id="sDusk">–</b></div>
+        <div><small>Daylight</small><b id="sLen">–</b></div>
+      </div>
+      <div id="sunBar" class="sunBar"></div>
+    </div>
+  </section>
+
+  <div id="status"></div>
+</main>
+
+<nav id="nav">
+  <button data-v="map"><svg viewBox="0 0 24 24"><path d="M15 4 9 2 3 4v18l6-2 6 2 6-2V2zm0 15.8-6-2V4.2l6 2z"/></svg>Map</button>
+  <button data-v="fish" class="on"><svg viewBox="0 0 24 24"><path d="M2 12c3-5 8-6 12-4l4-3v14l-4-3c-4 2-9 1-12-4zm11-1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Activity</button>
+  <button data-v="tide"><svg viewBox="0 0 24 24"><path d="M2 17c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2v3H2zM12 3l4 5h-3v5h-2V8H8z"/></svg>Tides</button>
+  <button data-v="wave"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 3-1 4-2 1 1 2 2 4 2s3-1 4-2c1 1 2 2 4 2s3-1 4-2v3c-1 .7-2 1-4 1s-3-1-4-2c-1 1-2 2-4 2s-3-1-4-2c-1 1-2 2-4 2zm8-13c4 0 7 3 7 6h-3a3 3 0 0 0-4-3c-2 1-2 4 0 5H5c0-5 2-8 5-8z"/></svg>Waves</button>
+  <button data-v="weather"><svg viewBox="0 0 24 24"><path d="M6 19a4 4 0 0 1-.6-8A6 6 0 0 1 17 9.5 4.8 4.8 0 0 1 18 19z"/></svg>Weather</button>
+  <button data-v="sun"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg>Sun &amp; moon</button>
+</nav>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheetBox">
+    <div class="grab"></div>
+    <div id="sheetBody"></div>
+    <button class="close" id="sheetClose">Close</button>
+  </div>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/suncalc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
