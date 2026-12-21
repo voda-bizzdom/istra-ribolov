@@ -138,3 +138,4 @@ nav button.on{color:var(--sea2);font-weight:600}
 #status{position:fixed;z-index:1500;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--safeB));background:#0d1b2a;color:#fff;padding:8px 14px;border-radius:14px;font-size:14px;max-width:90vw;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 #status.show{opacity:.92}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.links{display:grid;gap:8px}.links a{display:block;padding:12px 14px;border-radius:12px;background:var(--foam);color:var(--sea2);font-weight:600;text-decoration:none;min-height:44px}
