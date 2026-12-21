@@ -75,7 +75,7 @@ b.big{font-size:clamp(22px,7vw,30px);line-height:1.15;white-space:nowrap}
 #wHiLo{color:var(--mute)}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wgrid b{font-size:16px}
-#radar{height:280px;border-radius:14px;overflow:hidden}
+#radar,.minimap{height:280px;border-radius:14px;overflow:hidden}
 .drow{display:grid;grid-template-columns:4.2em 36px 1fr 4.8em 5.5em;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
 .drow:first-child{border-top:0}
 .drow svg{width:32px;height:32px}
@@ -139,3 +139,9 @@ nav button.on{color:var(--sea2);font-weight:600}
 #status.show{opacity:.92}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .links{display:grid;gap:8px}.links a{display:block;padding:12px 14px;border-radius:12px;background:var(--foam);color:var(--sea2);font-weight:600;text-decoration:none;min-height:44px}
+h3.sub{font-size:15px;margin:16px 0 6px;color:var(--mute)!important}
+.meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.meas span{display:block;font-size:13px;color:var(--mute)}.meas b{font-size:20px}
+.obs{display:grid;grid-template-columns:minmax(0,1.6fr) 3em minmax(0,1.3fr) minmax(0,1.2fr);gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}.obs:first-child{border-top:0}
+.txt p{margin:8px 0 0;font-size:15px}
+.warn{background:#ffe08a;color:#3a2a00;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:15px}.warn small{color:#6b5400}.warn p{margin:4px 0 0}.warn div+div{margin-top:10px}
+.seg button{padding:9px 2px;font-size:13px}

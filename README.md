@@ -16,3 +16,9 @@ Not for navigation.
 
 ## Run locally
 Any static web server, e.g. `python3 -m http.server` in this folder.
+
+## Local data (added)
+- Tides: astronomical prediction from official HHI harmonic constants (Rovinj, Bakar; Pula corrections), matched to HHI tables within ~2 min.
+- Weather: Open-Meteo with the 2 km ICON-2I (Italy) and ICON-D2 (DWD) models averaged for the first 3 days, global blend afterwards.
+- Measured: DHMZ sea temperature, station observations, Adriatic marine forecast and warnings (collected every 30 min by `.github/workflows/live-data.yml` into `data/live.json`); ARSO Koper sea temperature.
+- Clouds: EUMETSAT Meteosat Third Generation GeoColour WMS. Depth at a tapped point: EMODnet depth_sample REST.

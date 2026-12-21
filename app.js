@@ -1,5 +1,6 @@
 'use strict';
 /* Istra Ribolov: free fishing conditions for Istria.
+   Tides: HHI harmonic constants. Local measurements: DHMZ, ARSO. Clouds: EUMETSAT. Weather: Open-Meteo with 2 km ICON-2I + ICON-D2.
    Data: Open-Meteo (weather + marine, no key), SunCalc (sun/moon, computed locally),
    RainViewer (radar), Esri/OSM/CARTO tiles, OpenSeaMap seamarks, EMODnet bathymetry. */
 {
@@ -29,7 +30,7 @@ const S = {
   view: store.get('view', 'fish'),
   day: null, w: null, m: null, range: null,
   waveKind: 'wave', wKind: 'temp', base: store.get('base', 'sat'),
-  ovl: store.get('ovl', {seamarks:true, depth:false, contours:true, radar:false})
+  ovl: Object.assign({seamarks:true, depth:false, contours:true, radar:false, clouds:false}, store.get('ovl', {}))
 };
 
 /* ---------- date helpers (device is assumed to be on Croatian time) ---------- */
@@ -49,9 +50,11 @@ let stT;
 function status(msg, ms=2500){ const s=$('status'); s.textContent=msg; s.classList.add('show'); clearTimeout(stT); if(ms) stT=setTimeout(()=>s.classList.remove('show'), ms); }
 
 /* ---------- data loading ---------- */
-const W_H = 'temperature_2m,relative_humidity_2m,precipitation,weather_code,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index';
+const W_H = 'temperature_2m,relative_humidity_2m,precipitation,weather_code,pressure_msl,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index';
+const HIRES = ['italia_meteo_arpae_icon_2i','icon_d2'];  // 2 km models that cover Istria
+const MERGE = ['temperature_2m','relative_humidity_2m','precipitation','pressure_msl','cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','wind_speed_10m','wind_gusts_10m'];
 const W_D = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant';
-const M_H = 'wave_height,wave_direction,wave_period,wind_wave_height,wind_wave_direction,wind_wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl';
+const M_H = 'wave_height,wave_direction,wave_period,wind_wave_height,wind_wave_direction,wind_wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl,invert_barometer_height';
 
 function indexHourly(d){
   if(!d || !d.hourly) return d;
@@ -78,8 +81,9 @@ async function load(center){
   const common = `latitude=${la}&longitude=${lo}&timezone=${encodeURIComponent(TZ)}`;
   const wU = `https://api.open-meteo.com/v1/forecast?${common}&${rangeW}&hourly=${W_H}&daily=${W_D}&wind_speed_unit=kn`;
   const mU = `https://marine-api.open-meteo.com/v1/marine?${common}&${rangeM}&hourly=${M_H}&cell_selection=sea`;
-  const [w, m] = await Promise.allSettled([getJSON(wU), getJSON(mU)]);
-  if(w.status==='fulfilled') S.w = indexHourly(w.value);
+  const hU = `https://api.open-meteo.com/v1/forecast?${common}&${center?rangeW:'past_days=31&forecast_days=3'}&hourly=${MERGE.join(',')},wind_direction_10m&models=${HIRES.join(',')}&wind_speed_unit=kn`;
+  const [w, m, hr] = await Promise.allSettled([getJSON(wU), getJSON(mU), getJSON(hU)]);
+  if(w.status==='fulfilled') S.w = indexHourly(mergeHires(w.value, hr.status==='fulfilled' ? hr.value : null));
   if(m.status==='fulfilled') S.m = indexHourly(m.value);
   if(w.status==='rejected' && m.status==='rejected'){
     status('No connection. Showing saved data.', 4000);
@@ -88,6 +92,37 @@ async function load(center){
     if(!center) store.set('cache', {loc:S.loc, w:S.w, m:S.m, at:Date.now()});
   }
   if(S.m) S.tides = tideExtremes(S.m);
+  loadLive();
+}
+/* measured local data: DHMZ (collected into data/live.json by a GitHub Action) and ARSO Koper (direct) */
+async function loadLive(){
+  try{ S.live = await getJSON('data/live.json?'+Math.floor(Date.now()/600e3)); }catch(e){}
+  try{
+    const x = new DOMParser().parseFromString(await (await fetch('https://www.arso.gov.si/xml/vode/hidro_podatki_zadnji.xml')).text(), 'text/xml');
+    const p = [...x.querySelectorAll('postaja')].find(p => p.getAttribute('sifra')==='9350');
+    if(p) S.koper = {t: parseFloat(p.querySelector('temp_vode')?.textContent), at: p.querySelector('datum')?.textContent};
+  }catch(e){}
+  if(['wave','weather'].includes(S.view)) render();
+}
+
+/* Replace the global blend with the average of the 2 km local models where they have data,
+   and keep the spread between models for wind so the app can show how sure the forecast is. */
+function mergeHires(w, h){
+  if(!h || !h.hourly) return w;
+  const idx = {}; h.hourly.time.forEach((t,i) => idx[t]=i);
+  const H = w.hourly; H.local = H.time.map(()=>false); H.wind_lo = H.time.map(()=>null); H.wind_hi = H.time.map(()=>null);
+  H.time.forEach((t, i) => {
+    const j = idx[t]; if(j==null) return;
+    MERGE.forEach(k => {
+      const vals = HIRES.map(m => h.hourly[k+'_'+m]?.[j]).filter(v => v!=null);
+      if(!vals.length) return;
+      if(k==='wind_speed_10m'){ const all = vals.concat(H[k][i]!=null?[H[k][i]]:[]); H.wind_lo[i] = Math.min(...all); H.wind_hi[i] = Math.max(...all); }
+      H[k][i] = vals.reduce((a,b)=>a+b,0)/vals.length; H.local[i] = true;
+    });
+    const d = HIRES.map(m => h.hourly['wind_direction_10m_'+m]?.[j]).find(v => v!=null);
+    if(d!=null) H.wind_direction_10m[i] = d;
+  });
+  return w;
 }
 
 /* series for one day, 24 values (null where missing) */
@@ -108,7 +143,61 @@ function valueAt(d, key, date){
   const f = date.getMinutes()/60; return a + (b-a)*f;
 }
 
-/* ---------- tides ---------- */
+/* ---------- harmonic tide prediction ----------
+   Official harmonic constants from the Croatian Hydrographic Institute (HHI), "Mijene 2026".
+   Checked against HHI's printed Rovinj table (1-3 Jan 2026): within 2 min and 1 cm. */
+const TIDE_ST = {
+  rovinj: {n:'Rovinj (HHI standard port)', z0:49, c:{M2:[18.49,276.0],S2:[10.33,281.5],N2:[3.12,275.7],K2:[2.72,289.8],K1:[14.87,77.1],O1:[4.37,54.3],P1:[5.51,68.1]}},
+  bakar:  {n:'Bakar (HHI standard port)', z0:33, c:{M2:[10.50,250.2],S2:[5.44,251.9],N2:[1.87,250.1],K2:[1.36,255.9],K1:[12.73,72.8],O1:[3.74,49.1],P1:[4.70,62.8]}}
+};
+const DOOD = {M2:[2,0,0,0,0],S2:[2,2,-2,0,0],N2:[2,-1,0,1,0],K2:[2,2,0,0,0],K1:[1,1,0,0,90],O1:[1,-1,0,0,-90],P1:[1,1,-2,0,-90]};
+function tideStation(loc){
+  if(loc.lo > 14.05) return {...TIDE_ST.bakar, dt:0, k:1, note:'Kvarner side: Bakar constants'};
+  if(loc.la < 44.95) return {...TIDE_ST.rovinj, n:'Pula (HHI secondary port of Rovinj)', dt:-14, k:0.9, note:'Pula corrections: −14 min'};
+  return {...TIDE_ST.rovinj, dt:0, k:1, note:''};
+}
+function nodal(k, N){
+  const c=Math.cos, sn=Math.sin, r=N*Math.PI/180;
+  switch(k){
+    case 'M2': case 'N2': return [1.0004-0.0373*c(r)+0.0002*c(2*r), -2.14*sn(r)];
+    case 'K1': return [1.006+0.115*c(r)-0.0088*c(2*r)+0.0006*c(3*r), -8.86*sn(r)+0.68*sn(2*r)-0.07*sn(3*r)];
+    case 'O1': return [1.0089+0.1871*c(r)-0.0147*c(2*r)+0.0014*c(3*r), 10.8*sn(r)-1.34*sn(2*r)+0.19*sn(3*r)];
+    case 'K2': return [1.0241+0.2863*c(r)+0.0083*c(2*r)-0.0015*c(3*r), -17.74*sn(r)+0.68*sn(2*r)-0.04*sn(3*r)];
+    default: return [1, 0];
+  }
+}
+/* height in metres relative to mean sea level at time ms (epoch ms) */
+function tideAt(ms, st){
+  const t = ms - st.dt*60e3 + 3600e3; // HHI phases are referred to CET
+  const T = (t/86400000 + 2440587.5 - 2451545)/36525;
+  const sM = 218.3164477+481267.88123421*T, hS = 280.46646+36000.76983*T, p = 83.3532465+4069.0137287*T, N = 125.04452-1934.136261*T;
+  const d = new Date(t), ut = d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;
+  const tau = 15*ut + hS - sM;
+  let z = 0;
+  for(const k in st.c){ const [H,g] = st.c[k], D = DOOD[k];
+    const V = D[0]*tau + D[1]*sM + D[2]*hS + D[3]*p + D[4];
+    const [f,u] = nodal(k, N); z += f*H*Math.cos((V+u-g)*Math.PI/180); }
+  return z*st.k/100;
+}
+/* extremes for a local day, found at 1-minute resolution */
+function tideDay(day, st){
+  const t0 = new Date(day+'T00:00').getTime(), pts = [], ex = [];
+  for(let m=0; m<=1440; m+=10) pts.push({x:m/60, y:tideAt(t0+m*60e3, st)});
+  let prev = tideAt(t0-60e3, st), cur = tideAt(t0, st);
+  for(let m=1; m<=1441; m++){ const nx = tideAt(t0+m*60e3, st);
+    if((cur>prev && cur>=nx) || (cur<prev && cur<=nx)) ex.push({t:new Date(t0+(m-1)*60e3), v:cur, hi:cur>prev});
+    prev = cur; cur = nx; }
+  return {pts, ex: ex.filter(e => dkey(e.t)===day)};
+}
+function nextTide(st){
+  const now = Date.now(); let prev = tideAt(now, st), cur = tideAt(now+60e3, st);
+  for(let m=2; m<1500; m++){ const nx = tideAt(now+m*60e3, st);
+    if((cur>prev && cur>=nx) || (cur<prev && cur<=nx)) return {t:new Date(now+(m-1)*60e3), v:cur, hi:cur>prev};
+    prev = cur; cur = nx; }
+  return null;
+}
+
+/* ---------- tides (model) ---------- */
 function tideExtremes(m){
   const t = m.hourly.time, v = m.hourly.sea_level_height_msl, out = [];
   if(!v) return out;
@@ -160,7 +249,10 @@ function fishDay(day){
   for(let h=-3; h<24; h++){ const d=new Date(day+'T00:00'); d.setHours(h); pres.push(valueAt(S.w,'pressure_msl',d)); }
   // tide movement 0..1 relative to the strongest flow of the day
   let rates = null;
-  if(lv){ rates = lv.map((v,i) => { const a=lv[Math.max(0,i-1)], b=lv[Math.min(23,i+1)]; return v==null||a==null||b==null ? null : Math.abs(b-a)/2; });
+  { const st = tideStation(S.loc), t0 = new Date(day+'T00:00').getTime();
+    rates = Array.from({length:24}, (_,h) => Math.abs(tideAt(t0+(h+0.5)*3600e3, st) - tideAt(t0+(h-0.5)*3600e3, st)));
+    const mx = Math.max(...rates, 0.01); rates = rates.map(r => r/mx); }
+  if(!rates && lv){ rates = lv.map((v,i) => { const a=lv[Math.max(0,i-1)], b=lv[Math.min(23,i+1)]; return v==null||a==null||b==null ? null : Math.abs(b-a)/2; });
     const mx = Math.max(...rates.filter(x=>x!=null), 0.01); rates = rates.map(r => r==null ? 0.5 : r/mx); }
   const phase = A.ill.fraction; // 0 new .. 1 full
   const phaseF = 0.85 + 0.3*Math.abs(phase-0.5)*2;
@@ -332,30 +424,27 @@ function renderFish(){
 }
 
 function renderTide(){
+  const st = tideStation(S.loc), D = tideDay(S.day, st);
   const lv = daySeries(S.m, 'sea_level_height_msl', S.day);
-  const ex = (S.tides||[]).filter(e => dkey(e.t)===S.day);
-  const nxt = addDays(S.day,1); const lvn = S.m && S.m.idx[nxt+'T00:00']!=null ? S.m.hourly.sea_level_height_msl[S.m.idx[nxt+'T00:00']] : null;
-  const pts = lv ? lv.map((y,h)=>({x:h,y})).concat(lvn!=null?[{x:24,y:lvn}]:[]) : [];
-  chart($('tideChart'), [{pts, color:'#1673c4', fill:true}], {pad:.15, zero:true, fmt:v=>fmt(v,1)+' m', left:46, now:nowH(S.day),
-    dot:'#fff', extra:(X,Y)=>ex.map(e=>`<circle cx="${X(hOf(e.t))}" cy="${Y(e.v)}" r="4" fill="${e.hi?'#1673c4':'#ff7a2f'}"/>`).join('')});
+  const model = lv ? lv.map((y,h)=>({x:h,y})) : [];
+  chart($('tideChart'), [{pts:D.pts, color:'#1673c4', fill:true}, {pts:model, color:'#ff7a2f', dash:'5 5', width:1.6}], {pad:.15, zero:true, fmt:v=>fmt(v,1)+' m', left:46, now:nowH(S.day),
+    dot:'#fff', extra:(X,Y)=>D.ex.map(e=>`<circle cx="${X(hOf(e.t))}" cy="${Y(e.v)}" r="4" fill="${e.hi?'#1673c4':'#ff7a2f'}"/>`).join('')});
   const row = e => `<div>${hm(e.t)}<span>${fmt(e.v,2)} m</span></div>`;
-  $('lows').innerHTML = ex.filter(e=>!e.hi).map(row).join('') || '–';
-  $('highs').innerHTML = ex.filter(e=>e.hi).map(row).join('') || '–';
-  const now = new Date();
-  const cur = valueAt(S.m, 'sea_level_height_msl', now);
-  const later = valueAt(S.m, 'sea_level_height_msl', new Date(now.getTime()+30*60e3));
-  const nx = (S.tides||[]).find(e => e.t > now);
-  if(cur!=null){
-    const rate = later!=null ? (later-cur)*2*100 : null;
-    $('tideNow').textContent = fmt(cur,2)+' m';
-    $('tideDir').innerHTML = rate==null ? '' : rate<0 ? '↓ Falling' : '↑ Rising';
-    $('tideRate').textContent = rate==null ? '–' : (rate>0?'+':'')+fmt(rate,0)+' cm/h';
-  } else { $('tideNow').textContent='–'; $('tideDir').textContent=''; $('tideRate').textContent='–'; }
+  $('lows').innerHTML = D.ex.filter(e=>!e.hi).map(row).join('') || '–';
+  $('highs').innerHTML = D.ex.filter(e=>e.hi).map(row).join('') || '–';
+  const now = Date.now(), cur = tideAt(now, st), rate = (tideAt(now+30*60e3, st)-cur)*2*100;
+  const ib = valueAt(S.m, 'invert_barometer_height', new Date());
+  $('tideNow').textContent = fmt(cur,2)+' m';
+  $('tideDir').innerHTML = rate<0 ? '↓ Falling' : '↑ Rising';
+  $('tideRate').textContent = (rate>0?'+':'')+fmt(rate,0)+' cm/h';
+  const nx = nextTide(st);
   if(nx){ const mins = Math.round((nx.t-now)/60e3);
     $('nextTideLbl').textContent = nx.hi ? 'Next high' : 'Next low';
     $('nextTide').textContent = `${Math.floor(mins/60)} h ${mins%60} min`; }
-  else $('nextTide').textContent = '–';
-  if(!S.m) $('tideNow').textContent = 'offline';
+  $('tideSrc').innerHTML = `Blue: astronomical tide from ${esc(st.n)} harmonic constants (Croatian Hydrographic Institute). ${st.note?esc(st.note)+'. ':''}`+
+    `Dashed orange: Copernicus ocean model, which also includes wind and pressure.`+
+    (ib!=null ? ` Air pressure is moving the sea <b>${ib>=0?'up':'down'} about ${Math.abs(Math.round(ib*100))} cm</b> right now.` : '')+
+    ` Heights are relative to mean sea level (HHI chart datum is ${fmt(st.z0/100,2)} m lower). Not for navigation.`;
 }
 
 function renderWave(){
@@ -363,6 +452,8 @@ function renderWave(){
   const sst = valueAt(S.m, 'sea_surface_temperature', now);
   const cv = valueAt(S.m, 'ocean_current_velocity', now), cd = valueAt(S.m, 'ocean_current_direction', now);
   $('sst').textContent = sst==null ? '–' : fmt(sst,1)+'°';
+  const ms = measuredSea();
+  $('sstMeas').innerHTML = ms.length ? ms.map(m => `<div><span>${esc(m.n)}</span><b>${fmt(m.t,1)}°</b><small>${esc(m.when)}</small></div>`).join('') : '<small>No measurements loaded yet</small>';
   $('cur').textContent = cv==null ? '–' : fmt(cv/3.6,2)+' m/s';
   $('curDir').innerHTML = cd==null ? '' : `towards ${dirTxt(cd)} ${arrow(cd)}`;
   const k = S.waveKind;
@@ -376,6 +467,26 @@ function renderWave(){
   const mx = hs ? Math.max(0.5, ...hs.filter(v=>v!=null))*1.25 : 1;
   chart($('waveChart'), [{pts: hs ? hs.map((y,h)=>({x:h,y})) : [], color:'#1673c4', fill:true}], {min:0, max:mx, fmt:v=>fmt(v,1)+' m', left:44, now:nowH(S.day),
     extra:(X,Y)=> ds && hs ? [2,8,14,20].map(h => ds[h]==null||hs[h]==null ? '' : `<g transform="translate(${X(h)},${Y(hs[h])-16}) rotate(${ds[h]+180})"><path d="M0,-7 L5,6 L0,3 L-5,6Z" fill="#1673c4"/></g>`).join('') : ''});
+}
+
+const SEA_ST = {'Rovinj-Sv.Ivan n/p':[45.044,13.616], 'Pula':[44.87,13.84], 'Opatija':[45.33,14.31], 'Malinska':[45.12,14.53], 'Mali Losinj':[44.53,14.47]};
+const distKm = (a,b,c,d) => Math.hypot((a-c)*111, (b-d)*111*Math.cos(a*Math.PI/180));
+function measuredSea(){
+  const out = [];
+  if(S.koper && !isNaN(S.koper.t)) out.push({n:'Koper (ARSO)', t:S.koper.t, when:(S.koper.at||'').slice(11), d:distKm(S.loc.la,S.loc.lo,45.548,13.724)});
+  (S.live?.sea?.stations||[]).forEach(s => { const p = SEA_ST[s.name]; if(p) out.push({n:s.name.replace(' n/p','')+' (DHMZ)', t:s.t, when:s.hour+':00', d:distKm(S.loc.la,S.loc.lo,p[0],p[1])}); });
+  return out.sort((a,b)=>a.d-b.d).slice(0,3);
+}
+function renderLive(){
+  const L = S.live;
+  const ob = (L?.obs?.stations||[]).map(s => ({...s, d:distKm(S.loc.la,S.loc.lo,s.lat,s.lon)})).sort((a,b)=>a.d-b.d).slice(0,4);
+  $('obs').innerHTML = ob.length ? ob.map(s => `<div class="obs"><b>${esc(s.name)}</b><span>${s.temp??'–'}°</span><span>${s.windMs!=null ? Math.round(s.windMs*1.944)+' kn '+esc(s.windDir||'') : '–'}</span><span>${s.pres? Math.round(s.pres)+' hPa' : ''}</span></div>`).join('')
+    + `<small>DHMZ stations, ${esc(L.obs.hour||'')}:00 · ${esc(L.obs.date||'')}</small>` : '<small>Measurements load every 30 minutes from DHMZ.</small>';
+  const A = L?.adriatic;
+  $('adriatic').innerHTML = A ? `<small>${esc(A.title)}</small>` + A.parts.map(p => `<p><b>${esc(p.h)}</b><br>${esc(p.t)}</p>`).join('') : '<small>Not loaded yet.</small>';
+  const W = (L?.warnings||[]);
+  $('warn').hidden = !W.length;
+  $('warn').innerHTML = W.map(w => `<div><b>${esc(w.event||'Warning')}</b> ${esc(w.day==='tomorrow'?'(tomorrow)':'')}<br><small>${esc(w.areas)}</small>${w.text?'<p>'+esc(w.text)+'</p>':''}</div>`).join('');
 }
 
 function renderWeather(){
@@ -401,9 +512,15 @@ function renderWeather(){
   if(S.wKind==='temp') chart(el, [{pts:s('temperature_2m'), color:'#ff7a2f', fill:true}], {pad:.2, fmt:v=>Math.round(v)+'°', now:nh});
   if(S.wKind==='rain') chart(el, [{pts:s('precipitation'), color:'#3d8be0', bars:true}], {min:0, max:Math.max(2, ...s('precipitation').map(p=>p.y||0)), fmt:v=>fmt(v,1), now:nh, noDot:true});
   if(S.wKind==='pres') chart(el, [{pts:s('pressure_msl'), color:'#7a5af5', fill:true}], {pad:.3, fmt:v=>Math.round(v), now:nh});
+  if(S.wKind==='cloud') chart(el, [{pts:s('cloud_cover_low'), color:'#7d8b99', fill:true}, {pts:s('cloud_cover_mid'), color:'#3d8be0', width:2}, {pts:s('cloud_cover_high'), color:'#b49cf0', width:2, dash:'4 3'}], {min:0, max:100, ticks:[0,50,100], fmt:v=>v+'%', now:nh, noDot:true});
   if(S.wKind==='wind'){ const dir = daySeries(S.w,'wind_direction_10m',S.day), sp = s('wind_speed_10m');
-    chart(el, [{pts:sp, color:'#1673c4', fill:true}, {pts:s('wind_gusts_10m'), color:'#1673c4', dash:'4 4', width:1.5}], {min:0, pad:.15, fmt:v=>Math.round(v)+' kn', left:44, now:nh,
+    const lo = s('wind_lo'), hi = s('wind_hi');
+    chart(el, [{pts:sp, color:'#1673c4', fill:true}, {pts:s('wind_gusts_10m'), color:'#1673c4', dash:'4 4', width:1.5}, {pts:hi, color:'#1673c4', width:1, dash:'1 3'}, {pts:lo, color:'#1673c4', width:1, dash:'1 3'}], {min:0, pad:.15, fmt:v=>Math.round(v)+' kn', left:44, now:nh,
       extra:(X,Y,T)=> dir ? [1,4,7,10,13,16,19,22].map(h => dir[h]==null ? '' : `<g transform="translate(${X(h)},${T+4}) rotate(${dir[h]+180})"><path d="M0,-7 L5,6 L0,3 L-5,6Z" fill="currentColor" opacity=".7"/></g>`).join('') : ''}); }
+  const loc = daySeries(S.w, 'local', S.day);
+  $('wSrc').textContent = S.wKind==='cloud' ? 'Grey: low clouds · blue: mid · purple: high' :
+    (loc && loc.some(Boolean) ? 'Today–day 3: average of the 2 km local models ICON-2I (Italy) and ICON-D2 (Germany)'+(S.wKind==='wind'?'; dotted lines show the spread between models':'')+'. Later: global best-match blend.' : 'Global best-match blend (ECMWF, ICON, GFS…).');
+  renderLive(); initSat();
   // daily list
   if(S.w){
     const D = S.w.daily, start = Math.max(0, D.time.indexOf(today()));
@@ -467,6 +584,25 @@ async function initRadar(){
   }catch(e){ $('radarTime').textContent = 'unavailable'; }
 }
 
+/* ---------- satellite clouds (EUMETSAT, Meteosat Third Generation, 10-minute images) ---------- */
+const EUM = 'https://view.eumetsat.int/geoserver/ows';
+const satLayer = (time, opacity) => L.tileLayer.wms(EUM, {layers:'mtg_fd:rgb_geocolour', format:'image/png', transparent:true, version:'1.3.0', opacity, time, attribution:'Satellite © EUMETSAT'});
+const satTimes = n => { const t = Math.floor((Date.now()-40*60e3)/600e3)*600e3; return Array.from({length:n}, (_,k) => new Date(t-(n-1-k)*20*60e3).toISOString().slice(0,19)+'Z'); };
+let satMap, satFrames = [], satTimer, satAt = 0;
+function initSat(){
+  if(!satMap){
+    satMap = L.map('sat', {zoomControl:false}).setView([45.0, 13.9], 7);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'© Esri', maxZoom:12}).addTo(satMap);
+  }
+  setTimeout(()=>{ satMap.invalidateSize(); }, 60);
+  if(satFrames.length && Date.now()-satAt < 10*60e3) return;
+  satFrames.forEach(f => satMap.removeLayer(f.layer));
+  satFrames = satTimes(7).map(t => ({t, layer: satLayer(t, 0).addTo(satMap)}));
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:12, pane:'overlayPane'}).addTo(satMap);
+  satAt = Date.now(); let i = 0; clearInterval(satTimer);
+  satTimer = setInterval(() => { satFrames.forEach((f,k)=>f.layer.setOpacity(k===i?1:0)); $('satTime').textContent = hm(new Date(satFrames[i].t)); i = (i+1)%satFrames.length; }, 1000);
+}
+
 /* ---------- main map ---------- */
 let map, baseLayers, ovls, meMarker, spotLayer, tapMarker, watchId;
 function initMap(){
@@ -487,7 +623,8 @@ function initMap(){
     depth: L.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', {layers:'emodnet:mean_multicolour', format:'image/png', transparent:true, opacity:.45, attribution:'Bathymetry © EMODnet'}),
     contours: L.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', {layers:'emodnet:contours', format:'image/png', transparent:true, attribution:'Bathymetry © EMODnet'}),
     seamarks: L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {maxZoom:18, attribution:'Seamarks © OpenSeaMap'}),
-    radar: L.layerGroup()
+    radar: L.layerGroup(),
+    clouds: satLayer(satTimes(1)[0], .8)
   };
   applyLayers();
   spotLayer = L.layerGroup().addTo(map); drawSpots();
@@ -514,8 +651,12 @@ function drawSpots(){
 function mapTap(ll){
   if(tapMarker) map.removeLayer(tapMarker);
   tapMarker = L.circleMarker(ll, {radius:8, color:'#fff', weight:3, fillColor:'#ff7a2f', fillOpacity:1}).addTo(map);
-  tapMarker.bindPopup(`<b>${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}</b><button data-act="fc">Forecast here</button><button class="alt" data-act="save">Save spot</button>`).openPopup();
+  const html = d => `<b>${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}</b><br>Depth: ${d}<button data-act="fc">Forecast here</button><button class="alt" data-act="save">Save spot</button>`;
+  tapMarker.bindPopup(html('…')).openPopup();
   S.tap = ll;
+  getJSON(`https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${ll.lng.toFixed(5)}%20${ll.lat.toFixed(5)})`)
+    .then(j => { const v = j.smoothed ?? j.avg; tapMarker.setPopupContent(html(v==null ? 'land / no data' : v<0 ? `<b>${fmt(-v,1)} m</b> <small style="display:inline">(EMODnet)</small>` : 'land')); })
+    .catch(() => tapMarker.setPopupContent(html('unavailable')));
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if(!b) return;
@@ -595,8 +736,8 @@ function openLayers(){
   const names = {sat:'Satellite', map:'Map', night:'Night', nautical:'Depth'};
   const tg = (k, n) => `<label class="tog"><span>${n}</span><input type="checkbox" data-o="${k}" ${S.ovl[k]?'checked':''}></label>`;
   sheet(`<h3>Base map</h3><div class="layers">${Object.entries(names).map(([k,n])=>`<button data-b="${k}" class="${S.base===k?'on':''}">${n}</button>`).join('')}</div>
-    <h3>Overlays</h3>${tg('seamarks','Seamarks, buoys, lights (OpenSeaMap)')}${tg('contours','Depth contour lines (EMODnet)')}${tg('depth','Depth colours (EMODnet)')}${tg('radar','Rain radar (RainViewer)')}
-    <p class="note">Depth data is EMODnet's survey model at about 115 m resolution. It shows the drop-offs and channels well, but not single rocks close to shore.</p>`);
+    <h3>Overlays</h3>${tg('seamarks','Seamarks, buoys, lights (OpenSeaMap)')}${tg('contours','Depth contour lines (EMODnet)')}${tg('depth','Depth colours (EMODnet)')}${tg('radar','Rain radar (RainViewer)')}${tg('clouds','Clouds, satellite (EUMETSAT, ~40 min old)')}
+    <p class="note">Tap the sea to read the depth at that point. Depth data is EMODnet's survey model at about 115 m resolution. It shows the drop-offs and channels well, but not single rocks close to shore.</p>`);
   $('sheetBody').onclick = e => { const b = e.target.closest('[data-b]'); if(!b) return; S.base = b.dataset.b; store.set('base', S.base); applyLayers(); openLayers(); };
   $('sheetBody').onchange = e => { const k = e.target.dataset.o; if(!k) return; S.ovl[k] = e.target.checked; store.set('ovl', S.ovl); applyLayers(); };
 }

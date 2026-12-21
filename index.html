@@ -67,16 +67,17 @@
       </div>
       <div class="tideList"><div><small>Low</small><div id="lows"></div></div><div><small>High</small><div id="highs"></div></div></div>
     </div>
-    <p class="note pad">Sea level from the Copernicus ocean model through Open-Meteo, relative to mean sea level and including wind and pressure effects. Good for fishing, not for navigation.</p>
+    <p class="note pad" id="tideSrc"></p>
   </section>
 
   <section id="v-wave" class="view">
     <div class="card">
       <h3>Sea now</h3>
       <div class="stats2">
-        <div><small>Sea temperature</small><b class="big" id="sst">–</b></div>
+        <div><small>Sea temperature (model)</small><b class="big" id="sst">–</b></div>
         <div><small>Current</small><b class="big" id="cur">–</b><span id="curDir"></span></div>
       </div>
+      <h3 class="sub">Measured sea temperature nearby</h3><div id="sstMeas" class="meas"></div>
     </div>
     <div class="card">
       <div class="seg" id="waveSeg"><button data-k="wave" class="on">All waves</button><button data-k="swell_wave">Swell</button><button data-k="wind_wave">Wind waves</button></div>
@@ -89,6 +90,7 @@
   </section>
 
   <section id="v-weather" class="view">
+    <div id="warn" class="warn" hidden></div>
     <div class="card">
       <div class="wnow">
         <div class="wbig"><b id="wTemp">–</b><div id="wIcon"></div><div id="wHiLo"></div></div>
@@ -101,10 +103,14 @@
           <div><small>UV index</small><b id="wUv">–</b></div>
         </div>
       </div>
-      <div class="seg" id="wSeg"><button data-k="temp" class="on">Temp</button><button data-k="rain">Rain</button><button data-k="wind">Wind</button><button data-k="pres">Pressure</button></div>
+      <div class="seg" id="wSeg"><button data-k="temp" class="on">Temp</button><button data-k="rain">Rain</button><button data-k="wind">Wind</button><button data-k="cloud">Clouds</button><button data-k="pres">Pressure</button></div>
       <div id="wChart" class="chart"></div>
+      <p class="note" id="wSrc"></p>
     </div>
-    <div class="card"><h3>Rain radar <small id="radarTime"></small></h3><div id="radar"></div></div>
+    <div class="card"><h3>Measured now</h3><div id="obs"></div></div>
+    <div class="card"><h3>Clouds from satellite <small id="satTime"></small></h3><div id="sat" class="minimap"></div><p class="note">Meteosat Third Generation colour image, about 40 minutes old, last 2 hours looping. At night it shows infrared clouds.</p></div>
+    <div class="card"><h3>Rain radar <small id="radarTime"></small></h3><div id="radar" class="minimap"></div></div>
+    <div class="card"><h3>Adriatic sea forecast (DHMZ)</h3><div id="adriatic" class="txt"></div></div>
     <div class="card"><h3>Next days</h3><div id="daily"></div></div>
     <div class="card"><h3>Local sources</h3><div class="links"><a href="https://www.istramet.hr/" target="_blank" rel="noopener">IstraMet: live Istrian stations, local forecast and radar</a><a href="https://meteo.hr/prognoze_e.php?section=prognoze_specp&amp;param=jadran" target="_blank" rel="noopener">DHMZ: official Adriatic sea forecast and wind warnings</a></div></div>
   </section>
