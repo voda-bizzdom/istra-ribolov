@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:44:09.039Z",
+ "updated": "2026-12-23T21:16:56.608Z",
  "source": "DHMZ / meteo.hr",
  "sea": {
   "date": "23.12.2026",
@@ -26,8 +26,8 @@
    },
    {
     "name": "Mali Losinj",
-    "hour": "14",
-    "t": 14.5
+    "hour": "16",
+    "t": 14.6
    },
    {
     "name": "Malinska",
@@ -88,211 +88,31 @@
  },
  "obs": {
   "date": "23.12.2026",
-  "hour": "16",
+  "hour": "22",
   "stations": [
-   {
-    "name": "Crikvenica",
-    "lat": 45.173,
-    "lon": 14.689,
-    "temp": 12.4,
-    "hum": 49,
-    "pres": 1021.6,
-    "presTend": 0.5,
-    "windDir": "NE",
-    "windMs": 3.4,
-    "wx": "slab vjetar"
-   },
-   {
-    "name": "Crni Lug - NP Risnjak",
-    "lat": 45.421,
-    "lon": 14.692,
-    "temp": 3.8,
-    "hum": 95,
-    "pres": 1023.9,
-    "presTend": 0.5,
-    "windDir": "SW",
-    "windMs": 0.5,
-    "wx": "lahor"
-   },
-   {
-    "name": "Malinska",
-    "lat": 45.126,
-    "lon": 14.527,
-    "temp": 13.1,
-    "hum": 48,
-    "pres": 1021.2,
-    "presTend": 0.2,
-    "windDir": "E",
-    "windMs": 1.5,
-    "wx": "lahor"
-   },
-   {
-    "name": "Mali Lošinj",
-    "lat": 44.533,
-    "lon": 14.472,
-    "temp": 11.2,
-    "hum": 71,
-    "pres": 1020.8,
-    "presTend": 0.1,
-    "windDir": "NE",
-    "windMs": 1.8,
-    "wx": "povjetarac"
-   },
-   {
-    "name": "Mali Lošinj - Ćunski",
-    "lat": 44.565,
-    "lon": 14.437,
-    "temp": 10.7,
-    "hum": 72,
-    "pres": 1020.9,
-    "presTend": 0.2,
-    "windDir": "NE",
-    "windMs": 2.7,
-    "wx": "povjetarac"
-   },
-   {
-    "name": "Monte Kope",
-    "lat": 44.812,
-    "lon": 13.873,
-    "temp": 8.9,
-    "hum": 90,
-    "pres": 1021.2,
-    "presTend": 0.4,
-    "windDir": "NW",
-    "windMs": 3,
-    "wx": "povjetarac"
-   },
-   {
-    "name": "Opatija",
-    "lat": 45.341,
-    "lon": 14.313,
-    "temp": 10.6,
-    "hum": 72,
-    "pres": 1019,
-    "presTend": 0.4,
-    "windDir": "SE",
-    "windMs": 0.9,
-    "wx": "lahor"
-   },
-   {
-    "name": "Parg-Čabar",
-    "lat": 45.594,
-    "lon": 14.631,
-    "temp": 2.2,
-    "hum": 100,
-    "pres": 920.4,
-    "presTend": 0.3,
-    "windDir": "SE",
-    "windMs": 2.6,
-    "wx": "povjetarac"
-   },
-   {
-    "name": "Pazin",
-    "lat": 45.241,
-    "lon": 13.945,
-    "temp": 9.2,
-    "hum": 79,
-    "pres": 1021.8,
-    "presTend": 0.3,
-    "windDir": "E",
-    "windMs": 0.4,
-    "wx": "lahor"
-   },
-   {
-    "name": "Porer - svjetionik",
-    "lat": 44.758,
-    "lon": 13.89,
-    "temp": 10.2,
-    "hum": 91,
-    "pres": 1020.9,
-    "presTend": 0.3,
-    "windDir": "NW",
-    "windMs": 6.2,
-    "wx": "umjeren vjetar"
-   },
    {
     "name": "Pula-aerodrom",
     "lat": 44.896,
     "lon": 13.932,
-    "temp": 10.9,
-    "hum": 56,
-    "pres": 1021.5,
-    "presTend": 0.2,
-    "windDir": "NE",
-    "windMs": 4,
-    "wx": "vedro"
-   },
-   {
-    "name": "Rab",
-    "lat": 44.756,
-    "lon": 14.769,
-    "temp": 12.4,
-    "hum": 60,
-    "pres": 1020.8,
-    "presTend": 0.3,
-    "windDir": "E",
-    "windMs": 0.9,
-    "wx": "lahor"
-   },
-   {
-    "name": "Rijeka",
-    "lat": 45.337,
-    "lon": 14.443,
-    "temp": 11.1,
-    "hum": 53,
-    "pres": 1021.5,
-    "presTend": 0.3,
-    "windDir": "E",
-    "windMs": 2,
-    "wx": "povjetarac"
+    "temp": 2.1,
+    "hum": 95,
+    "pres": 1024,
+    "presTend": 1,
+    "windDir": "SW",
+    "windMs": 3,
+    "wx": "umjereno oblačno"
    },
    {
     "name": "Rijeka-aerodrom",
     "lat": 45.224,
     "lon": 14.582,
-    "temp": 11.1,
-    "hum": 55,
-    "pres": 1021.5,
-    "presTend": 0.4,
+    "temp": 5.9,
+    "hum": 73,
+    "pres": 1023.4,
+    "presTend": 0.7,
     "windDir": "N",
     "windMs": 2,
-    "wx": "vedro"
-   },
-   {
-    "name": "Sv. Ivan na pučini - svjetionik",
-    "lat": 45.043,
-    "lon": 13.614,
-    "temp": 8.9,
-    "hum": 87,
-    "pres": 1022.3,
-    "presTend": 0.3,
-    "windDir": "SW",
-    "windMs": 1.7,
-    "wx": "povjetarac"
-   },
-   {
-    "name": "Senj",
-    "lat": 44.993,
-    "lon": 14.903,
-    "temp": 11.4,
-    "hum": 64,
-    "pres": 1021.1,
-    "presTend": 0.3,
-    "windDir": "NE",
-    "windMs": 8.2,
-    "wx": "umjereno jak vjetar"
-   },
-   {
-    "name": "Zavižan",
-    "lat": 44.815,
-    "lon": 14.975,
-    "temp": 5.1,
-    "hum": 43,
-    "pres": 830,
-    "presTend": null,
-    "windDir": "W",
-    "windMs": 5.8,
-    "wx": "umjeren vjetar"
+    "wx": "pretežno oblačno"
    }
   ]
  },
