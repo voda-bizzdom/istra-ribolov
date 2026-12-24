@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:16:56.608Z",
+ "updated": "2026-12-24T01:50:23.589Z",
  "source": "DHMZ / meteo.hr",
  "sea": {
   "date": "23.12.2026",
@@ -87,32 +87,212 @@
   ]
  },
  "obs": {
-  "date": "23.12.2026",
-  "hour": "22",
+  "date": "24.12.2026",
+  "hour": "02",
   "stations": [
+   {
+    "name": "Crikvenica",
+    "lat": 45.173,
+    "lon": 14.689,
+    "temp": 4.6,
+    "hum": 81,
+    "pres": 1023.7,
+    "presTend": 0,
+    "windDir": "NE",
+    "windMs": 0.7,
+    "wx": "lahor"
+   },
+   {
+    "name": "Crni Lug - NP Risnjak",
+    "lat": 45.421,
+    "lon": 14.692,
+    "temp": -0.5,
+    "hum": 100,
+    "pres": 1027,
+    "presTend": 0.2,
+    "windDir": "NE",
+    "windMs": 0.5,
+    "wx": "lahor"
+   },
+   {
+    "name": "Malinska",
+    "lat": 45.126,
+    "lon": 14.527,
+    "temp": 3.5,
+    "hum": 89,
+    "pres": 1023.6,
+    "presTend": -0.1,
+    "windDir": "E",
+    "windMs": 1.2,
+    "wx": "lahor"
+   },
+   {
+    "name": "Mali Lošinj",
+    "lat": 44.533,
+    "lon": 14.472,
+    "temp": 9.5,
+    "hum": 66,
+    "pres": 1023,
+    "presTend": 0.3,
+    "windDir": "N",
+    "windMs": 4.5,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Mali Lošinj - Ćunski",
+    "lat": 44.565,
+    "lon": 14.437,
+    "temp": 7,
+    "hum": 79,
+    "pres": 1023,
+    "presTend": 0.3,
+    "windDir": "N",
+    "windMs": 2.7,
+    "wx": "povjetarac"
+   },
+   {
+    "name": "Monte Kope",
+    "lat": 44.812,
+    "lon": 13.873,
+    "temp": 5.9,
+    "hum": 100,
+    "pres": 1023.3,
+    "presTend": 0.3,
+    "windDir": "NW",
+    "windMs": 5.1,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Opatija",
+    "lat": 45.341,
+    "lon": 14.313,
+    "temp": 5.3,
+    "hum": 77,
+    "pres": 1021,
+    "presTend": 0.1,
+    "windDir": "NE",
+    "windMs": 0.2,
+    "wx": "-"
+   },
+   {
+    "name": "Parg-Čabar",
+    "lat": 45.594,
+    "lon": 14.631,
+    "temp": -0.4,
+    "hum": 100,
+    "pres": 921.8,
+    "presTend": 0.1,
+    "windDir": "W",
+    "windMs": 1.7,
+    "wx": "povjetarac"
+   },
+   {
+    "name": "Pazin",
+    "lat": 45.241,
+    "lon": 13.945,
+    "temp": -0.9,
+    "hum": 100,
+    "pres": 1025.6,
+    "presTend": 0.1,
+    "windDir": "SE",
+    "windMs": 0.7,
+    "wx": "lahor"
+   },
+   {
+    "name": "Porer - svjetionik",
+    "lat": 44.758,
+    "lon": 13.89,
+    "temp": 8.6,
+    "hum": 98,
+    "pres": 1023,
+    "presTend": 0.2,
+    "windDir": "NW",
+    "windMs": 9.2,
+    "wx": "umjereno jak vjetar"
+   },
    {
     "name": "Pula-aerodrom",
     "lat": 44.896,
     "lon": 13.932,
-    "temp": 2.1,
-    "hum": 95,
-    "pres": 1024,
-    "presTend": 1,
-    "windDir": "SW",
-    "windMs": 3,
-    "wx": "umjereno oblačno"
+    "temp": 0,
+    "hum": 96,
+    "pres": 1024.1,
+    "presTend": 0.3,
+    "windDir": "NW",
+    "windMs": 1,
+    "wx": "vedro"
+   },
+   {
+    "name": "Rab",
+    "lat": 44.756,
+    "lon": 14.769,
+    "temp": 6.8,
+    "hum": 73,
+    "pres": 1022.9,
+    "presTend": 0.2,
+    "windDir": "N",
+    "windMs": 0.1,
+    "wx": "-"
+   },
+   {
+    "name": "Rijeka",
+    "lat": 45.337,
+    "lon": 14.443,
+    "temp": 7.2,
+    "hum": 56,
+    "pres": 1023.9,
+    "presTend": 0.2,
+    "windDir": "N",
+    "windMs": 2.2,
+    "wx": "povjetarac"
    },
    {
     "name": "Rijeka-aerodrom",
     "lat": 45.224,
     "lon": 14.582,
-    "temp": 5.9,
-    "hum": 73,
-    "pres": 1023.4,
-    "presTend": 0.7,
-    "windDir": "N",
+    "temp": 4,
+    "hum": 76,
+    "pres": 1023.7,
+    "presTend": 0,
+    "windDir": "NE",
     "windMs": 2,
-    "wx": "pretežno oblačno"
+    "wx": "vedro"
+   },
+   {
+    "name": "Sv. Ivan na pučini - svjetionik",
+    "lat": 45.043,
+    "lon": 13.614,
+    "temp": 7.3,
+    "hum": 95,
+    "pres": 1024.5,
+    "presTend": 0.2,
+    "windDir": "N",
+    "windMs": 4.1,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Senj",
+    "lat": 44.993,
+    "lon": 14.903,
+    "temp": 8.8,
+    "hum": 64,
+    "pres": 1022.9,
+    "presTend": 0.3,
+    "windDir": "E",
+    "windMs": 3.6,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Zavižan",
+    "lat": 44.815,
+    "lon": 14.975,
+    "temp": -2.5,
+    "hum": 81,
+    "pres": 841.6,
+    "presTend": -0.1,
+    "windDir": "E",
+    "windMs": 4,
+    "wx": "slab vjetar"
    }
   ]
  },
@@ -142,19 +322,19 @@
    "day": "today",
    "event": "Yellow wind warning",
    "severity": "Moderate",
-   "onset": "2026-12-23 15:00:00+01:00",
-   "expires": "2026-12-23 23:59:59+01:00",
+   "onset": "2026-12-24 00:00:00+01:00",
+   "expires": "2026-12-24 09:00:00+01:00",
    "areas": "Kvarner i Kvarneric",
-   "text": "Locally fresh NE wind. Maximum wind gusts 35-40 knot (65-75 km/h)"
+   "text": "Locally fresh NE breeze. Maximum wind gusts 35-40 knots (65-75 km/h)"
   },
   {
    "day": "tomorrow",
    "event": "Yellow wind warning",
    "severity": "Moderate",
-   "onset": "2026-12-24 00:00:00+01:00",
-   "expires": "2026-12-24 09:00:00+01:00",
+   "onset": "2026-12-25 00:00:00+01:00",
+   "expires": "2026-12-25 23:59:59+01:00",
    "areas": "Kvarner i Kvarneric",
-   "text": "Locally fresh NE breeze. Maximum wind gusts 35-40 knots (65-75 km/h)"
+   "text": "Fresh, locally strong NE wind. Maximum wind gusts 35-45 knots (65-85 km/h)"
   }
  ]
 }
