@@ -1,58 +1,58 @@
 {
- "updated": "2026-12-31T10:38:27.335Z",
+ "updated": "2026-12-31T18:38:42.287Z",
  "source": "DHMZ / meteo.hr",
  "sea": {
   "date": "31.12.2026",
   "stations": [
    {
     "name": "Božava",
-    "hour": "07",
-    "t": 14.2
+    "hour": "13",
+    "t": 14.3
    },
    {
     "name": "Dubrovnik",
-    "hour": "10",
-    "t": 15.4
-   },
-   {
-    "name": "Hvar",
-    "hour": "07",
-    "t": 14.8
-   },
-   {
-    "name": "Komiža",
-    "hour": "07",
+    "hour": "16",
     "t": 15.5
    },
    {
+    "name": "Hvar",
+    "hour": "14",
+    "t": 15.1
+   },
+   {
+    "name": "Komiža",
+    "hour": "14",
+    "t": 15.6
+   },
+   {
     "name": "Mali Losinj",
-    "hour": "10",
+    "hour": "16",
     "t": 13.9
    },
    {
     "name": "Malinska",
-    "hour": "10",
-    "t": 12.5
+    "hour": "16",
+    "t": 12.6
    },
    {
     "name": "Mljet-Malo jezero",
-    "hour": "10",
-    "t": 11.9
+    "hour": "16",
+    "t": 12
    },
    {
     "name": "Mljet-Veliko jezero",
-    "hour": "10",
+    "hour": "16",
     "t": 13.4
    },
    {
     "name": "Mljet-otvoreno more",
-    "hour": "10",
-    "t": 15
+    "hour": "16",
+    "t": 15.1
    },
    {
     "name": "Opatija",
-    "hour": "10",
-    "t": 12.2
+    "hour": "16",
+    "t": 12.3
    },
    {
     "name": "Pula",
@@ -61,8 +61,8 @@
    },
    {
     "name": "Rab",
-    "hour": "07",
-    "t": 13.4
+    "hour": "14",
+    "t": 13.5
    },
    {
     "name": "Rovinj-Sv.Ivan n/p",
@@ -71,249 +71,249 @@
    },
    {
     "name": "Split",
-    "hour": "07",
+    "hour": "13",
     "t": 14
    },
    {
     "name": "Šibenik",
-    "hour": "07",
+    "hour": "14",
     "t": 15
    },
    {
     "name": "Zadar",
-    "hour": "10",
-    "t": 13.4
+    "hour": "16",
+    "t": 13.2
    }
   ]
  },
  "obs": {
   "date": "31.12.2026",
-  "hour": "11",
+  "hour": "19",
   "stations": [
    {
     "name": "Crikvenica",
     "lat": 45.173,
     "lon": 14.689,
-    "temp": 13.1,
-    "hum": 91,
-    "pres": 1009.7,
-    "presTend": -0.2,
-    "windDir": "E",
-    "windMs": 5.3,
+    "temp": 13.2,
+    "hum": 90,
+    "pres": 1005.6,
+    "presTend": -0.4,
+    "windDir": "SE",
+    "windMs": 4.8,
     "wx": "slab vjetar"
    },
    {
     "name": "Crni Lug - NP Risnjak",
     "lat": 45.421,
     "lon": 14.692,
-    "temp": 8,
-    "hum": 93,
-    "pres": 1008.3,
-    "presTend": -0.6,
+    "temp": 8.4,
+    "hum": 98,
+    "pres": 1004.2,
+    "presTend": -0.3,
     "windDir": "SE",
-    "windMs": 2.6,
+    "windMs": 3.3,
     "wx": "povjetarac"
    },
    {
     "name": "Malinska",
     "lat": 45.126,
     "lon": 14.527,
-    "temp": 13.2,
-    "hum": 92,
-    "pres": 1009.3,
-    "presTend": -1.7,
+    "temp": 12.8,
+    "hum": 89,
+    "pres": 1004.8,
+    "presTend": -0.9,
     "windDir": "SE",
-    "windMs": 4.7,
+    "windMs": 4.8,
     "wx": "slab vjetar"
    },
    {
     "name": "Mali Lošinj",
     "lat": 44.533,
     "lon": 14.472,
-    "temp": 13.7,
-    "hum": 86,
-    "pres": 1010.4,
-    "presTend": -1.4,
-    "windDir": "S",
-    "windMs": 4.9,
-    "wx": "slab vjetar"
+    "temp": 12.9,
+    "hum": 91,
+    "pres": 1007,
+    "presTend": null,
+    "windDir": "SW",
+    "windMs": 6.9,
+    "wx": "kiša"
    },
    {
     "name": "Mali Lošinj - Ćunski",
     "lat": 44.565,
     "lon": 14.437,
-    "temp": 14.4,
-    "hum": 71,
-    "pres": 1010.2,
-    "presTend": -1.5,
-    "windDir": "S",
-    "windMs": 4.9,
+    "temp": 12.8,
+    "hum": 94,
+    "pres": 1006.7,
+    "presTend": 0.9,
+    "windDir": "SW",
+    "windMs": 3.7,
     "wx": "slab vjetar"
    },
    {
     "name": "Monte Kope",
     "lat": 44.812,
     "lon": 13.873,
-    "temp": 13.6,
-    "hum": 80,
-    "pres": 1008.4,
-    "presTend": -1.8,
+    "temp": 12.6,
+    "hum": 96,
+    "pres": 1004.4,
+    "presTend": -1,
     "windDir": "S",
-    "windMs": 6.8,
+    "windMs": 7.6,
     "wx": "umjeren vjetar"
    },
    {
     "name": "Opatija",
     "lat": 45.341,
     "lon": 14.313,
-    "temp": 12.4,
-    "hum": 95,
-    "pres": 1006.5,
-    "presTend": -1.6,
-    "windDir": "SW",
-    "windMs": 4.1,
-    "wx": "slab vjetar"
+    "temp": 13,
+    "hum": 89,
+    "pres": 1001.7,
+    "presTend": -0.1,
+    "windDir": "S",
+    "windMs": 6.5,
+    "wx": "umjeren vjetar"
    },
    {
     "name": "Parg-Čabar",
     "lat": 45.594,
     "lon": 14.631,
-    "temp": 6.7,
-    "hum": 95,
-    "pres": 907.7,
-    "presTend": -1.4,
-    "windDir": "S",
-    "windMs": 3,
+    "temp": 7.1,
+    "hum": 91,
+    "pres": 904.4,
+    "presTend": null,
+    "windDir": "SW",
+    "windMs": 3.5,
     "wx": "kiša"
    },
    {
     "name": "Pazin",
     "lat": 45.241,
     "lon": 13.945,
-    "temp": 10.3,
-    "hum": 92,
-    "pres": 1008.3,
-    "presTend": -2.1,
+    "temp": 10.9,
+    "hum": 90,
+    "pres": 1004.5,
+    "presTend": null,
     "windDir": "S",
-    "windMs": 2.6,
-    "wx": "slaba kiša"
+    "windMs": 3.3,
+    "wx": "potpuno oblačno"
    },
    {
     "name": "Porer - svjetionik",
     "lat": 44.758,
     "lon": 13.89,
-    "temp": 13.9,
-    "hum": 82,
-    "pres": 1008.3,
-    "presTend": -1.9,
-    "windDir": "SE",
-    "windMs": 8,
+    "temp": 13.4,
+    "hum": 93,
+    "pres": 1004.4,
+    "presTend": -0.7,
+    "windDir": "S",
+    "windMs": 9.1,
     "wx": "umjereno jak vjetar"
    },
    {
     "name": "Pula-aerodrom",
     "lat": 44.896,
     "lon": 13.932,
-    "temp": 13.1,
-    "hum": 75,
-    "pres": 1009.4,
-    "presTend": -1.7,
+    "temp": 11.9,
+    "hum": 88,
+    "pres": 1005.3,
+    "presTend": -0.6,
     "windDir": "S",
     "windMs": 3,
-    "wx": "potpuno oblačno"
+    "wx": "slaba kiša"
    },
    {
     "name": "Rab",
     "lat": 44.756,
     "lon": 14.769,
-    "temp": 12.9,
-    "hum": 90,
-    "pres": 1010.1,
-    "presTend": -0.8,
-    "windDir": "SE",
-    "windMs": 8,
-    "wx": "kiša, vjetrovito"
+    "temp": 12.7,
+    "hum": 93,
+    "pres": 1006.2,
+    "presTend": null,
+    "windDir": "S",
+    "windMs": 2.9,
+    "wx": "slaba kiša"
    },
    {
     "name": "Rijeka",
     "lat": 45.337,
     "lon": 14.443,
     "temp": 11.9,
-    "hum": 96,
-    "pres": 1009.6,
-    "presTend": -1.5,
+    "hum": 95,
+    "pres": 1005.1,
+    "presTend": null,
     "windDir": "S",
-    "windMs": 2.9,
+    "windMs": 2.4,
     "wx": "slaba kiša"
    },
    {
     "name": "Rijeka-aerodrom",
     "lat": 45.224,
     "lon": 14.582,
-    "temp": 12.2,
-    "hum": 92,
-    "pres": 1009.5,
-    "presTend": -1.8,
+    "temp": 12.5,
+    "hum": 86,
+    "pres": 1005.1,
+    "presTend": -0.5,
     "windDir": "S",
-    "windMs": 5,
-    "wx": "slaba kiša"
+    "windMs": 6,
+    "wx": "potpuno oblačno"
    },
    {
     "name": "Sv. Ivan na pučini - svjetionik",
     "lat": 45.043,
     "lon": 13.614,
-    "temp": 12.9,
-    "hum": 77,
-    "pres": 1009,
-    "presTend": null,
+    "temp": 13.5,
+    "hum": 90,
+    "pres": 1005,
+    "presTend": -0.2,
     "windDir": "S",
-    "windMs": 10.4,
-    "wx": "potpuno oblačno, vjetrovito"
+    "windMs": 8.1,
+    "wx": "umjereno jak vjetar"
    },
    {
     "name": "Senj",
     "lat": 44.993,
     "lon": 14.903,
-    "temp": 13.8,
-    "hum": 82,
-    "pres": 1010,
-    "presTend": -1.1,
+    "temp": 13,
+    "hum": 89,
+    "pres": 1005.5,
+    "presTend": null,
     "windDir": "SE",
-    "windMs": 6.1,
+    "windMs": 5,
     "wx": "slaba kiša"
    },
    {
     "name": "Zavižan",
     "lat": 44.815,
     "lon": 14.975,
-    "temp": 1.5,
+    "temp": 2.6,
     "hum": 100,
-    "pres": 833.9,
-    "presTend": -0.8,
-    "windDir": "SW",
-    "windMs": 6.3,
-    "wx": "slab snijeg"
+    "pres": 830,
+    "presTend": null,
+    "windDir": "S",
+    "windMs": 6.8,
+    "wx": "jaka grmljavina s tučom"
    }
   ]
  },
  "adriatic": {
-  "title": "Weather report issued by The Marine Meteorological Center Department Split on 31.12.2026 at 06",
+  "title": "Weather report issued by The Marine Meteorological Center Department Split on 31.12.2026 at 12",
   "parts": [
    {
     "h": "Warning",
-    "t": "Occasional gusts of SE, S and SW winds 35-45 knots. This evening the sea 5 locally in the open of the Central and South Adriatic. Isolated thunderstorms."
+    "t": "Occasional gusts of SE and S, in the open sea also of SW wind, at night in the Central Adriatic temporarily of NW and W winds 35-45 knots. A risk of some fog in the North Adriatic. A risk of isolated thunderstorms and at night the sea 5."
    },
    {
     "h": "Synopsis",
-    "t": "A trough with a cold front is approaching the Adriatic from the northwest."
+    "t": "A trough with a cold front is expected to be shifting across the Adriatic."
    },
    {
     "h": "Weather forecast for the Adriatic for the first 12 hours",
-    "t": "SE and S, in the North Adriatic also SW wind 10-20, temporarily up to 26 knots. The sea 3-4. Visibility 10-20 km. Mostly cloudy, temporarily with rain and rain showers with thunder."
+    "t": "SE and S, in the open sea also SW wind 12-24, temporarily up to 28 knots. The sea 3-4, at night 4-5. Visibility 10-20 km, at night in the North Adriatic possibly reduced to less than 1 km due to fog. Mostly cloudy, locally with rain and also likely rain showers with thunder."
    },
    {
     "h": "Weather forecast for the next 12 hours",
-    "t": "Moderate to strong SE and S, in the North, this night also in the open sea of the Central Adriatic also SW wind. The sea slight and moderate, this evening locally in the open of the Central and South Adriatic rough as well. Variably to mostly cloudy, temporarily with rain and rain showers with thunder."
+    "t": "Light to moderate, at night fresh W and SW winds. In the Central, towards midday also in the South Adriatic moderate to fresh, at night in the Central Adriatic strong W and NW winds. Until morning fresh to strong S and SW winds in the South Adriatic. The sea slight and moderate, possibly also rough. A risk of some fog in the North Adriatic. Mostly cloudy, locally with rain and also likely rain showers with thunder."
    }
   ]
  },
