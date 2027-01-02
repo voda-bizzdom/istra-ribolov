@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:12:45.691Z",
+ "updated": "2027-01-02T02:54:14.874Z",
  "source": "DHMZ / meteo.hr",
  "sea": {
   "date": "01.01.2027",
@@ -82,32 +82,212 @@
   ]
  },
  "obs": {
-  "date": "01.01.2027",
-  "hour": "23",
+  "date": "02.01.2027",
+  "hour": "03",
   "stations": [
+   {
+    "name": "Crikvenica",
+    "lat": 45.173,
+    "lon": 14.689,
+    "temp": 11,
+    "hum": 87,
+    "pres": 1000.6,
+    "presTend": null,
+    "windDir": "E",
+    "windMs": 8.1,
+    "wx": "umjereno jak vjetar"
+   },
+   {
+    "name": "Crni Lug - NP Risnjak",
+    "lat": 45.421,
+    "lon": 14.692,
+    "temp": 5.2,
+    "hum": 91,
+    "pres": 999,
+    "presTend": -2.4,
+    "windDir": "W",
+    "windMs": 2.5,
+    "wx": "povjetarac"
+   },
+   {
+    "name": "Malinska",
+    "lat": 45.126,
+    "lon": 14.527,
+    "temp": 13.6,
+    "hum": 56,
+    "pres": 999.5,
+    "presTend": -2.4,
+    "windDir": "S",
+    "windMs": 5.3,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Mali Lošinj",
+    "lat": 44.533,
+    "lon": 14.472,
+    "temp": 13.5,
+    "hum": 59,
+    "pres": 1001.2,
+    "presTend": -2.3,
+    "windDir": "S",
+    "windMs": 8.1,
+    "wx": "umjereno jak vjetar"
+   },
+   {
+    "name": "Mali Lošinj - Ćunski",
+    "lat": 44.565,
+    "lon": 14.437,
+    "temp": 14,
+    "hum": 59,
+    "pres": 1000.9,
+    "presTend": -2.4,
+    "windDir": "S",
+    "windMs": 7.2,
+    "wx": "umjeren vjetar"
+   },
+   {
+    "name": "Monte Kope",
+    "lat": 44.812,
+    "lon": 13.873,
+    "temp": 13.1,
+    "hum": 71,
+    "pres": 998.8,
+    "presTend": -2.4,
+    "windDir": "S",
+    "windMs": 11.8,
+    "wx": "jak vjetar"
+   },
+   {
+    "name": "Opatija",
+    "lat": 45.341,
+    "lon": 14.313,
+    "temp": 12.9,
+    "hum": 69,
+    "pres": 996,
+    "presTend": -2.8,
+    "windDir": "S",
+    "windMs": 14.2,
+    "wx": "zestok vjetar"
+   },
+   {
+    "name": "Parg-Čabar",
+    "lat": 45.594,
+    "lon": 14.631,
+    "temp": 3.8,
+    "hum": 98,
+    "pres": 896.7,
+    "presTend": -2.8,
+    "windDir": "S",
+    "windMs": 4.7,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Pazin",
+    "lat": 45.241,
+    "lon": 13.945,
+    "temp": 9,
+    "hum": 92,
+    "pres": 999.3,
+    "presTend": -2.2,
+    "windDir": "S",
+    "windMs": 3.4,
+    "wx": "slab vjetar"
+   },
+   {
+    "name": "Porer - svjetionik",
+    "lat": 44.758,
+    "lon": 13.89,
+    "temp": 13.7,
+    "hum": 73,
+    "pres": 998.9,
+    "presTend": -2.4,
+    "windDir": "S",
+    "windMs": 14.1,
+    "wx": "zestok vjetar"
+   },
    {
     "name": "Pula-aerodrom",
     "lat": 44.896,
     "lon": 13.932,
-    "temp": 11.9,
-    "hum": 50,
-    "pres": 1002.9,
-    "presTend": -2.6,
-    "windDir": "SW",
+    "temp": 12.6,
+    "hum": 65,
+    "pres": 999.6,
+    "presTend": -2.5,
+    "windDir": "S",
     "windMs": 7,
     "wx": "potpuno oblačno"
+   },
+   {
+    "name": "Rab",
+    "lat": 44.756,
+    "lon": 14.769,
+    "temp": 11.4,
+    "hum": 70,
+    "pres": 1001,
+    "presTend": -2.3,
+    "windDir": "SE",
+    "windMs": 11.3,
+    "wx": "jak vjetar"
+   },
+   {
+    "name": "Rijeka",
+    "lat": 45.337,
+    "lon": 14.443,
+    "temp": 12.2,
+    "hum": 64,
+    "pres": 999.3,
+    "presTend": -2.6,
+    "windDir": "S",
+    "windMs": 6.6,
+    "wx": "umjeren vjetar"
    },
    {
     "name": "Rijeka-aerodrom",
     "lat": 45.224,
     "lon": 14.582,
-    "temp": 11.9,
-    "hum": 53,
-    "pres": 1002.8,
-    "presTend": -2.9,
+    "temp": 11.8,
+    "hum": 62,
+    "pres": 1000,
+    "presTend": -2.4,
     "windDir": "S",
-    "windMs": 7,
-    "wx": "pretežno oblačno"
+    "windMs": 6,
+    "wx": "potpuno oblačno"
+   },
+   {
+    "name": "Sv. Ivan na pučini - svjetionik",
+    "lat": 45.043,
+    "lon": 13.614,
+    "temp": 13.2,
+    "hum": 75,
+    "pres": 999.1,
+    "presTend": -2.1,
+    "windDir": "S",
+    "windMs": 13.3,
+    "wx": "jak vjetar"
+   },
+   {
+    "name": "Senj",
+    "lat": 44.993,
+    "lon": 14.903,
+    "temp": 11.4,
+    "hum": 81,
+    "pres": 1000.7,
+    "presTend": -1.8,
+    "windDir": "SE",
+    "windMs": 6.2,
+    "wx": "umjeren vjetar"
+   },
+   {
+    "name": "Zavižan",
+    "lat": 44.815,
+    "lon": 14.975,
+    "temp": -1,
+    "hum": 100,
+    "pres": 823.9,
+    "presTend": -1.6,
+    "windDir": "S",
+    "windMs": 13.7,
+    "wx": "jak vjetar"
    }
   ]
  },
@@ -137,8 +317,17 @@
    "day": "today",
    "event": "Yellow wind warning",
    "severity": "Moderate",
-   "onset": "2027-01-01 18:00:00+01:00",
-   "expires": "2027-01-01 23:59:59+01:00",
+   "onset": "2027-01-02 00:00:00+01:00",
+   "expires": "2027-01-02 21:00:00+01:00",
+   "areas": "Vukovarsko-srijemska",
+   "text": "Strong wind with gale force gusts."
+  },
+  {
+   "day": "today",
+   "event": "Yellow wind warning",
+   "severity": "Moderate",
+   "onset": "2027-01-02 00:00:00+01:00",
+   "expires": "2027-01-02 23:59:59+01:00",
    "areas": "West Istrian coast",
    "text": "Strong, locally near gale S and SW wind. Maximum wind gusts 35-45 knot (65-85 km/h)"
   },
@@ -146,8 +335,8 @@
    "day": "today",
    "event": "Yellow wind warning",
    "severity": "Moderate",
-   "onset": "2027-01-01 18:00:00+01:00",
-   "expires": "2027-01-01 23:59:59+01:00",
+   "onset": "2027-01-02 00:00:00+01:00",
+   "expires": "2027-01-02 23:59:59+01:00",
    "areas": "Kvarner i Kvarneric",
    "text": "Strong, locally near gale SE and SW wind. Maximum wind gusts 35-45 knot (65-85 km/h)"
   },
@@ -155,28 +344,19 @@
    "day": "tomorrow",
    "event": "Yellow wind warning",
    "severity": "Moderate",
-   "onset": "2027-01-02 00:00:00+01:00",
-   "expires": "2027-01-02 21:00:00+01:00",
-   "areas": "Vukovarsko-srijemska",
-   "text": "Strong wind with gale force gusts."
-  },
-  {
-   "day": "tomorrow",
-   "event": "Yellow wind warning",
-   "severity": "Moderate",
-   "onset": "2027-01-02 00:00:00+01:00",
-   "expires": "2027-01-02 23:59:59+01:00",
+   "onset": "2027-01-03 00:00:00+01:00",
+   "expires": "2027-01-03 23:59:59+01:00",
    "areas": "West Istrian coast",
-   "text": "Strong, locally near gale S and SW wind. Maximum wind gusts 35-45 knot (65-85 km/h)"
+   "text": "Strong and near gale NE wind. Maximum wind gusts 35-60 knot (65-110 km/h)"
   },
   {
    "day": "tomorrow",
-   "event": "Yellow wind warning",
-   "severity": "Moderate",
-   "onset": "2027-01-02 00:00:00+01:00",
-   "expires": "2027-01-02 23:59:59+01:00",
+   "event": "Orange wind warning",
+   "severity": "Severe",
+   "onset": "2027-01-03 03:00:00+01:00",
+   "expires": "2027-01-03 23:59:59+01:00",
    "areas": "Kvarner i Kvarneric",
-   "text": "Strong, locally near gale SE and SW wind. Maximum wind gusts 35-45 knot (65-85 km/h)"
+   "text": "Strong and near gale, locally gale NE wind. Maximum wind gusts 35-70 knot (65-130 km/h)"
   }
  ]
 }
